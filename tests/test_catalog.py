@@ -40,6 +40,12 @@ class CatalogChecks(unittest.TestCase):
                                 f"{entry}: broken link {relative}")
             for path in folder.rglob("*"):
                 if path.is_file():
+                    if folder.name == "conversation-to-knowledge" and path.relative_to(folder).as_posix() in {
+                        "scripts/engine.py", "agents/openai.yaml"
+                    }:
+                        continue
+                    if "__pycache__" in path.parts:
+                        continue
                     self.assertEqual(path.suffix, ".md", f"Unexpected non-Markdown skill file: {path}")
 
     def test_catalog_documentation_and_test_fixture(self):

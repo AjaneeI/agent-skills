@@ -1,0 +1,4 @@
+interface:
+  display_name: "Conversation-to-Knowledge Engine"
+  short_description: "Capture and reconcile durable conversation knowledge"
+  default_prompt: "Use $conversation-to-knowledge to capture durable knowledge from this conversation."
