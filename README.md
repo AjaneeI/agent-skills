@@ -6,7 +6,9 @@ Portable, constraints-first instructions for AI agents. Canonical source: this r
 
 **[Autonomous Execution Continuity](skills/autonomous-execution-continuity/SKILL.md)** — when one workstream is blocked, preserve its evidence and switch to independently authorized work. Never interpret a blocker as permission to bypass an approval, retry a frozen experiment, or defeat a security control.
 
-All skills are **instruction-only**: no executables, credentials, provider integrations, or permission grants. Skills do not grant autonomy or runtime permissions by themselves.
+Skills are instruction-only except the offline Conversation-to-Knowledge Engine's deterministic helper. No credentials, live provider integrations, or permission grants are bundled.
+
+**[Conversation-to-Knowledge Engine](skills/conversation-to-knowledge/SKILL.md)** — capture authorized durable conversation records, validate and route structured evidence, reconcile duplicates and conflicts, and produce receipts. See the [user guide and evaluation](docs/conversation-to-knowledge.md).
 
 ### Ten foundational skills (v0.1; revised v0.2)
 
@@ -31,7 +33,7 @@ All skills are **instruction-only**: no executables, credentials, provider integ
 - **[Human- and Agent-Readable Instruction Standard](docs/human-agent-readable-standard.md)**: standing authoring requirement for every skill, prompt, and Markdown instruction file. Each must be clear and actionable for both people and AI agents.
 - **[AI-Assisted PR Review and Merge Policy](docs/github-pr-review-and-merge-policy.md)**: autonomous, evidence-based decisions for routine validated PRs, with AI reviewer triage, delegated coding-agent PRs, and explicit high-risk hold conditions.
 
-These files are **instruction-only**, not installed permissions or proof of runtime compliance. For regression design see [Agent Evaluation Contract](docs/agent-evaluation-contract.md) and [Audit Implementation and Validation](docs/implementation-roadmap.md). Validate the new skill and test behavior before claiming a measured improvement in tokens, cost, or reliability.
+These foundational files are instruction-only, not installed permissions or proof of runtime compliance. For regression design see [Agent Evaluation Contract](docs/agent-evaluation-contract.md) and [Audit Implementation and Validation](docs/implementation-roadmap.md). Validate the new skill and test behavior before claiming a measured improvement in tokens, cost, or reliability.
 
 Each skill has its own trigger, bounded workflow, verification conditions, and focused reference document. See [verification status](docs/verification-status.md) and [cross-agent evaluation playbook](tests/agent-evaluation-playbook.md). Agent tests are not implied by CI success.
 
@@ -72,7 +74,7 @@ Copy the **skill directory** (including `references/`), not the entire repositor
 
 ## Verification
 
-Skills have no runtime dependencies. Use the [scenario checklist](tests/scenarios.md) for behavioral evaluations in any agent. Format validation can be run with [skills-ref](https://agentskills.io/specification#validation): `skills-ref validate ./skills/autonomous-execution-continuity`.
+Skills have no third-party runtime dependencies. The Conversation-to-Knowledge helper uses Python 3.10+. Use the [scenario checklist](tests/scenarios.md) for behavioral evaluations in any agent. Format validation can be run with [skills-ref](https://agentskills.io/specification#validation): `skills-ref validate ./skills/autonomous-execution-continuity`.
 
 The scenario checklist is a **test specification**, not evidence that any agent has already passed it. Repeat trials with multiple agents and store evidence separately before making reliability claims.
 
